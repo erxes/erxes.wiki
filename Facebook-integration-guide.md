@@ -11,7 +11,7 @@
   * Get ACCESS_TOKEN using https://developers.facebook.com/tools/explorer/, From Application combo select your test app
 2. Configure ngrok 
   * install https://ngrok.com/
-  * run ./ngrok http 7010 command
+  * run ./ngrok http 3000 command
   * set ngrok url to app's APP_DOMAINS and SITE_URL
 
 3. Configure webhook
