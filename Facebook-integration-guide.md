@@ -1,10 +1,10 @@
 1. Configure below keys in settings.json
-  * `"FACEBOOK_APPS": [
+  * `"facebook": [
     {
-      "NAME": "app name",
-      "ID": "app id",
-      "VERIFY_TOKEN": "webhook's verify token",
-      "ACCESS_TOKEN": "access token with manage_pages, page_messaging etc permissions"
+      "name": "app name",
+      "id": "app id",
+      "verifyToken": "webhook's verify token",
+      "accessToken": "access token with manage_pages, page_messaging etc permissions"
     }
     ]`
   
