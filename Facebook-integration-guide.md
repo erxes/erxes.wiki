@@ -19,6 +19,7 @@
   * Add product -> messenger
   * Add [ngrok url(https)]/service/facebook/[app id]/webhook-callback to webhook's callback_url
   * Messenger -> Webhooks -> subscribe page
-  * test facebook account baldandombo@yahoo.com
+  * test facebook account baldanrombo
+  * this account must be added to app's test users
   
   
