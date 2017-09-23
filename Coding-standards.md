@@ -95,3 +95,7 @@
   - Put data fetching logics in containers folder
   - Put static representations (dumb components) in components folder
   - Put graphql queries, mutations and subscriptions in seperate file
+
+## Git workflow
+  - When you need to implement new feature, create branch from develop and send pull
+  - Review your code carefully before sending pull request
