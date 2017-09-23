@@ -1,5 +1,6 @@
 ## Common javascript rules
-  - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide) 
+  - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
+  - We are using [https://github.com/prettier/prettier](prettier) code formatter
 
 ## Comments
 
