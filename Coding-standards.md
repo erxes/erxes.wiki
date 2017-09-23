@@ -1,5 +1,3 @@
-# Erxes Node.js Style Guide
-
 ## Common javascript rules
   - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide) 
 
