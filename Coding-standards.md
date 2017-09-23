@@ -97,5 +97,5 @@
   - Put graphql queries, mutations and subscriptions in seperate file
 
 ## Git workflow
-  - When you need to implement new feature, create branch from develop and send pull
+  - When you need to implement new feature, create branch from develop branch and send pull request
   - Review your code carefully before sending pull request
