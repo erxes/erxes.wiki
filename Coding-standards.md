@@ -119,14 +119,14 @@
   ```
 
 ## Graphql
- ### Naming queries
+ #### Naming queries
  ```javascript 
  {model name camel case}{action name}
  ```
  - List query (brands, conversations, etc...)
  - Detail query (brandDetail, conversationDetail, etc...)
 
- ### Naming mutations
+ #### Naming mutations
  ```javascript 
  {model name camel case}{plural}{action name}
  ```
