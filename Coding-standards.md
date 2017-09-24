@@ -1,4 +1,4 @@
-## Common javascript rules
+## Javascript style guide
   - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
   - We are using [https://github.com/prettier/prettier](prettier) code formatter
 
@@ -100,3 +100,10 @@
 ## Git workflow
   - When you need to implement new feature, create branch from develop branch and send pull request
   - Review your code carefully before sending pull request
+
+## Graphql
+  - Naming queries
+  ```javascript
+  
+  {model name camel case}
+  ```
