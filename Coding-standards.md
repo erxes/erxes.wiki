@@ -1,4 +1,4 @@
-## Javascript style guide
+## Common rules
   - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
   - We are using [https://github.com/prettier/prettier](prettier) code formatter
 
@@ -99,6 +99,7 @@
   - Put graphql queries, mutations and subscriptions in seperate file
 
 ## Git workflow
+  - Do not push any code with console.log or commented code
   - When you need to implement new feature, create branch from develop branch and send pull request
   - Review your code carefully before sending pull request
   - Check all javascript rules and conventions in your code before sending pull request
