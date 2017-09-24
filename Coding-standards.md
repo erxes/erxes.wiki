@@ -105,11 +105,14 @@
  ### Naming queries
  ```javascript 
  {model name camel case}{action name}
-  
- brandDetail, brands, brandTotalCount
  ```
  - List query (brands, conversations, etc...)
  - Detail query (brandDetail, conversationDetail, etc...)
 
  ### Naming mutations
-  
+ ```javascript 
+ {model name camel case}{plural}{action name}
+ ```
+ - Create mutation (brandsAdd, channelsAdd, etc...)
+ - Update mutation (brandsEdit, channelsEdit, etc...)
+ - Delete mutation (brandsRemove, channelsRemove, etc..)
