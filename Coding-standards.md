@@ -103,6 +103,8 @@
 
 ## Graphql
   - Naming queries
-  {model name camel case}{action name}
+ ```javascript 
+ {model name camel case}{action name}
   
   brandDetail, brands, brandTotalCount
+ ```
