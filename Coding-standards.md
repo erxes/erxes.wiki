@@ -106,5 +106,6 @@
  ```javascript 
  {model name camel case}{action name}
   
-  brandDetail, brands, brandTotalCount
+ brandDetail, brands, brandTotalCount
  ```
+  - 
