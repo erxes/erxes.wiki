@@ -102,7 +102,7 @@
   - Review your code carefully before sending pull request
   ### Commit message
   - Write meaningful message
-  - Pattern must be {Verb base form} {object} 
+  - Pattern must be {Verb base form} {object} ( Add loader to sidebar)
 
 ## Graphql
  ### Naming queries
