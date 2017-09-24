@@ -147,7 +147,8 @@
  - Update mutation (brandsEdit, channelsEdit, etc...)
  - Delete mutation (brandsRemove, channelsRemove, etc..)
 
- ##### Mutations must be easily testable. Write utils functions in associated models
+ #### Requirements
+ - Mutations must be easily testable. Write utils functions in associated models
  ```javascript 
  class Conversation {
    static createConversation() {
@@ -155,7 +156,8 @@
    }
  }
  ```
- #### Keep mutations and queries files simple. Write utils or helper functions in associated models
+ - Keep mutations and queries files simple. Write utils or helper functions in associated models
+ - Every mutation must have unit tests
 
 ## Testing
 - We are using [https://facebook.github.io/jest/](https://facebook.github.io/jest/)
