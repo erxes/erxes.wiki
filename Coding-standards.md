@@ -135,5 +135,5 @@
  - Update mutation (brandsEdit, channelsEdit, etc...)
  - Delete mutation (brandsRemove, channelsRemove, etc..)
 
-## Tesing
+## Testing
 - We are using [https://facebook.github.io/jest/](https://facebook.github.io/jest/)
