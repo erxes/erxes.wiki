@@ -103,7 +103,7 @@
   - Review your code carefully before sending pull request
   - Check all javascript rules and conventions in your code before sending pull request
   - Commit regularly
-  ### Commit message
+  #### Commit message
   - Write meaningful message
   - Pattern must be {Verb base form} {object}
  
