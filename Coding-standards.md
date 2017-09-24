@@ -135,7 +135,7 @@
  - Update mutation (brandsEdit, channelsEdit, etc...)
  - Delete mutation (brandsRemove, channelsRemove, etc..)
 
- #### Mutations must be easily testable. Write utils function in associated models
+ #### Mutations must be easily testable. Write utils functions in associated models
  ```javascript 
  class Conversation {
    static createConversation() {
