@@ -108,4 +108,4 @@
   
  brandDetail, brands, brandTotalCount
  ```
-  - 
+  - List query
