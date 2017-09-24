@@ -1,6 +1,18 @@
 ## Common rules
   - We are following [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
   - We are using [https://github.com/prettier/prettier](prettier) code formatter
+  - File names must be in camel case
+  ```javascript
+  
+  // right
+  knowledgeBaseArticles
+
+  // wrong
+  knowledgeBase_Articles
+
+  // wrong
+  KnowldegBase_articles
+  ``` 
 
 ## Comments
 
