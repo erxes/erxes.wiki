@@ -105,5 +105,7 @@
   - Naming queries
   ```javascript
   
-  {model name camel case}
+  {model name camel case}{action name}
+  
+  brandDetail, brands, brandTotalCount
   ```
