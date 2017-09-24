@@ -102,7 +102,7 @@
   - Review your code carefully before sending pull request
 
 ## Graphql
-  - Naming queries
+  ### Naming queries
  ```javascript 
  {model name camel case}{action name}
   
