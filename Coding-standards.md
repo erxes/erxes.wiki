@@ -100,6 +100,7 @@
 ## Git workflow
   - When you need to implement new feature, create branch from develop branch and send pull request
   - Review your code carefully before sending pull request
+  - Check all javascript rules and conventions in your code before sending pull request
   ### Commit message
   - Write meaningful message
   - Pattern must be {Verb base form} {object}
