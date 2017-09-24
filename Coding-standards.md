@@ -102,13 +102,14 @@
   - Review your code carefully before sending pull request
 
 ## Graphql
-  ### Naming queries
+ ### Naming queries
  ```javascript 
  {model name camel case}{action name}
   
  brandDetail, brands, brandTotalCount
  ```
-  - List query (brands, conversations, etc...)
-  - Detail query (brandDetail, conversationDetail, etc...)
+ - List query (brands, conversations, etc...)
+ - Detail query (brandDetail, conversationDetail, etc...)
 
-  ### Naming mutations
+ ### Naming mutations
+  
