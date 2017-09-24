@@ -1,5 +1,5 @@
 ## Common rules
-  - We will follow [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
+  - We are following [https://github.com/felixge/node-style-guide](https://github.com/felixge/node-style-guide)
   - We are using [https://github.com/prettier/prettier](prettier) code formatter
 
 ## Comments
@@ -134,3 +134,6 @@
  - Create mutation (brandsAdd, channelsAdd, etc...)
  - Update mutation (brandsEdit, channelsEdit, etc...)
  - Delete mutation (brandsRemove, channelsRemove, etc..)
+
+## Tesing
+- We are using [https://facebook.github.io/jest/](https://facebook.github.io/jest/)
