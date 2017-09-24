@@ -108,4 +108,7 @@
   
  brandDetail, brands, brandTotalCount
  ```
-  - List query
+  - List query (brands, conversations, etc...)
+  - Detail query (brandDetail, conversationDetail, etc...)
+
+  ### Naming mutations
