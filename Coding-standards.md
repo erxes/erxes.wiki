@@ -103,9 +103,16 @@
   ### Commit message
   - Write meaningful message
   - Pattern must be {Verb base form} {object}
-  Right
-  ```javascript 
+ 
+  ```javascript
+  // right
   Add loader to sidebar
+
+  // wrong
+  add loader to sidebar
+
+  // wrong
+  Added loader to sidebar
   ```
 
 ## Graphql
