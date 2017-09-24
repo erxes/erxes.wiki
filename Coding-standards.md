@@ -93,6 +93,7 @@
     ```
 
 ## React
+  - Extension must be .js not .jsx
   - Put data fetching logics in containers folder
   - Put static representations (dumb components) in components folder
   - Put graphql queries, mutations and subscriptions in seperate file
