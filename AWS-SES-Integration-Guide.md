@@ -6,7 +6,7 @@
 
 `AWS_REGION='aws account region'`
 
-`AWS_CONFIG_SET='could be anything you want to name your config'`
+`AWS_CONFIG_SET='could be anything that you wanted to name your config'`
 
 `AWS_ENDPOINT='your app api domain'`
  
