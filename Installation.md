@@ -30,7 +30,7 @@ mkdir erxes
 cd erxes
 ```
 
-# erxes
+### erxes
 
 Clone erxes repository and install its dependencies:
 ```Shell
@@ -60,7 +60,7 @@ go back to main erxes directory
 
 ***
 
-# erxes API
+### erxes API
 
 Clone erxes-api repository and install its dependencies:
 ```Shell
@@ -91,7 +91,7 @@ go back to main erxes directory
 
 ***
 
-# erxes Widgets
+### erxes Widgets
 
 Clone erxes-widgets repository and install its dependencies:
 ```Shell
@@ -122,7 +122,7 @@ go back to main erxes directory
 
 ***
 
-# erxes App-API
+### erxes App-API
 
 Clone erxes-app-api repository and install its dependencies:
 ```Shell
