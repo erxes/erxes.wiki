@@ -11,3 +11,4 @@
 * [[Use erxes with Docker]]
 * [[Production build]]
 * [[Using PM2 to daemonize processes]]
+* [[Contributing]]
