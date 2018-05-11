@@ -170,4 +170,4 @@ p: p4$$w0rd
 ```
 
 ##
-For production use, please see the following wiki article.
+For production use, please see the [following](https://github.com/erxes/erxes/wiki/Production-build) wiki article.
