@@ -12,7 +12,11 @@ To run processes in background and manage them we use [PM2](http://pm2.keymetric
 
 `pm2 startup` - daemonize pm2 for startup.
 
-`pm2 delete all | process id`
+`pm2 delete "process id"` - delete process
+
+`pm2 restart "process id"` - restart process
+
+[More info](http://pm2.keymetrics.io/docs/usage/quick-start/)
 
 
 ***
