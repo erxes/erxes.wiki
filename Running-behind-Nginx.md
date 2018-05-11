@@ -1,0 +1,61 @@
+Erxes application is configured to run in 4 separate modules and using separate subdomain is recommended.
+Most basic Nginx configuration would be:
+
+```Shell
+# erxes
+server {
+    server_name erxes.domain.com;
+    listen 80;
+    root /path/to/erxes/build;
+    index index.html;
+
+    location / {
+        try_files $uri /index.html;
+    }
+}
+
+# erxes-api , assuming it's running on 3100 port.
+server {
+    server_name erxes-api.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3100;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# erxes-widgets , assuming it's running on 3200 port.
+server {
+    server_name erxes-widgets.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3200;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# erxes-app-api , assuming it's running on 3300 port.
+server {
+    server_name erxes-app-api.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
