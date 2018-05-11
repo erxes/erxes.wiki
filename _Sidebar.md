@@ -1,15 +1,16 @@
 **General**
 * [[Home]]
 * **[[Installation]]**
-* [[Facebook integration guide]]
-* [[Twitter integration guide]]
-* [[AWS S3 integration guide]]
-* [[AWS SES integration guide]]
 * [[Features]]
 * [[Requirements]]
 * [[Use erxes with Docker]]
 * [[Production build]]
-
+---
+**Integrations**
+* [[Facebook integration guide]]
+* [[Twitter integration guide]]
+* [[AWS S3 integration guide]]
+* [[AWS SES integration guide]]
 ---
 **Contributing**
 * [[Coding standards]]
