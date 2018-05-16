@@ -8,8 +8,8 @@
 **Integrations**
 * [[Facebook integration guide]]
 * [[Twitter integration guide]]
-* [[AWS S3 integration guide]]
-* [[AWS SES integration guide]]
+* [[AWS S3 integration]]
+* [[AWS SES integration]]
 ---
 **Contributing**
 * [[Coding standards]]
