@@ -1,15 +1,13 @@
 1. Configure AWS account settings in .env like below
 
-`AWS_ACCESS_KEY_ID='aws account access key id'`
+```Shell
+AWS_ACCESS_KEY_ID='aws account access key id'
+AWS_SECRET_ACCESS_KEY='aws account secret access key'
+AWS_REGION='aws account region'
+AWS_SES_CONFIG_SET='could be anything that you wanted to name your config'
+AWS_SES_ENDPOINT='your app api domain'
+``` 
 
-`AWS_SECRET_ACCESS_KEY='aws account secret access key'`
-
-`AWS_REGION='aws account region'`
-
-`AWS_SES_CONFIG_SET='could be anything that you wanted to name your config'`
-
-`AWS_SES_ENDPOINT='your app api domain'`
- 
 * You can get your aws access key id and region from [here](https://console.aws.amazon.com/console/home)
 , You can not get your current aws secret access key, however you can always create new one and claim newly created aws secret access key
 
