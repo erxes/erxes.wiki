@@ -5,6 +5,14 @@ These images includes nodejs, yarn, git source code. If you want to try out erxe
 1. Create a new directory somewhere on your machine
 2. Save this file as _docker-compose.yml_
 3. Run **docker-compose up**
+4. Now all we need to do is create admin account for erxes app.
+
+`docker exec -it erxes-app-api bash` - run this command and you'll enter into erxes-app-api container.
+
+`yarn initProject` - script will create admin account for you.
+
+(username: admin@erxes.io , password: p4$$w0rd)
+
 ## ## 
 By default:
 * erxes main app will run on port 3000
