@@ -115,7 +115,7 @@ Dockerfiles used to create these demo ready images.
 
 ### erxes
 
-```YAML
+```Dockerfile
 FROM node:8-slim
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
@@ -132,7 +132,7 @@ CMD ["yarn", "start"]
 
 ### erxes-api
 
-```YAML
+```Dockerfile
 FROM node:8-slim
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
@@ -149,7 +149,7 @@ CMD ["yarn", "dev"]
 
 ### erxes-widgets
 
-```YAML
+```Dockerfile
 FROM node:8-slim
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
@@ -166,7 +166,7 @@ CMD ["yarn", "dev"]
 
 ### erxes-app-api
 
-```YAML
+```Dockerfile
 FROM node:8-slim
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
