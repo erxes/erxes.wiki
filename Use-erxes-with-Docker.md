@@ -113,7 +113,7 @@ networks:
 
 Dockerfiles used to create these demo ready images.
 
-###erxes
+### erxes
 
 ```YAML
 FROM node:8-slim
@@ -130,7 +130,7 @@ EXPOSE 3000
 CMD ["yarn", "start"]
 ```
 
-###erxes-api
+### erxes-api
 
 ```YAML
 FROM node:8-slim
@@ -147,7 +147,7 @@ EXPOSE 3100
 CMD ["yarn", "dev"]
 ```
 
-###erxes-widgets
+### erxes-widgets
 
 ```YAML
 FROM node:8-slim
@@ -164,9 +164,7 @@ EXPOSE 3200
 CMD ["yarn", "dev"]
 ```
 
-###erxes-app-api
-
-###erxes-api
+### erxes-app-api
 
 ```YAML
 FROM node:8-slim
