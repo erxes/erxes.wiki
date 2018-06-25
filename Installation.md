@@ -41,7 +41,7 @@ yarn install
 
 Start development server:
 
-`yarn dev`
+`yarn start`
 
 Running servers:
 - erxes web app: [http://localhost:3000](http://localhost:3000)
