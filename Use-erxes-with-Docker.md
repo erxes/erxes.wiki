@@ -2,8 +2,6 @@
 
 These images includes nodejs, yarn, git source code. If you want to try out erxes app on your machine, you don't have to clone this repository or install additional software on your machine. With the help of [Docker](https://docs.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) we can start our application in a seconds without any additional configuration.
 
-<a href="https://www.thesitewizard.com/" target="_blank">thesitewizard.com</a>
-
 1. Create a new directory somewhere on your machine
 2. Save this file as _docker-compose.yml_
 3. Run **docker-compose up**
