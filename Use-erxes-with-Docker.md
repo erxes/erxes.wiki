@@ -26,7 +26,8 @@ services:
     #  - REACT_APP_API_URL=http://your_ip:3300
     #  - REACT_APP_API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
     ports:
-      - 3000:3000
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
+      - "127.0.0.1:3000:3000"
     networks:
       - erxes-net
 
@@ -37,8 +38,9 @@ services:
     environment:
     #  - APP_API_URL=http://your_ip:3300/graphql
       - MONGO_URL=mongodb://mongo/erxes
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
-      - 3100:3100
+      - "127.0.0.1:3100:3100"
     depends_on:
       - mongo
       - redis
@@ -54,8 +56,9 @@ services:
       - MONGO_URL=mongodb://mongo/erxes
     #  - DOMAIN='http://your_ip:3300'
     #  - MAIN_APP_DOMAIN=http://your_ip:3000
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
-      - 3300:3300
+      - "127.0.0.1:3300:3300"
     depends_on:
       - mongo
       - redis
@@ -71,16 +74,18 @@ services:
     #  - APP_API_URL=http://your_ip:3300
     #  - API_GRAPHQL_URL=http://your_ip:3100
     #  - API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
-      - 3200:3200
+      - "127.0.0.1:3200:3200"
     networks:
       - erxes-net
 
   redis:
     image: redis:4-alpine
     container_name: redis
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
-      - 6379:6379
+      - "127.0.0.1:6379:6379"
     networks:
       - erxes-net
     # Redis will save its data into /redisdata folder.
@@ -90,8 +95,9 @@ services:
   mongo:
     image: mongo:3.4
     container_name: mongo
+    # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
-      - 27017:27017
+      - "127.0.0.1:27017:27017"
     networks:
       - erxes-net
     # MongoDB will save its data into /mongodata folder.
