@@ -109,6 +109,8 @@ networks:
     driver: bridge
 ```
 
+If you have trouble running erxes docker images, feel free to open [issue](https://github.com/erxes/erxes/issues).
+
 ***
 
 Dockerfiles used to create these demo ready images.
