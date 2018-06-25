@@ -108,3 +108,77 @@ networks:
   erxes-net:
     driver: bridge
 ```
+
+***
+
+Dockerfiles used to create these demo ready images.
+
+###erxes
+
+```YAML
+FROM node:8-slim
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes/
+RUN git clone https://github.com/erxes/erxes.git .
+RUN git checkout develop
+RUN cp .env.sample .env && yarn install
+EXPOSE 3000
+CMD ["yarn", "start"]
+```
+
+###erxes-api
+
+```YAML
+FROM node:8-slim
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-api/
+RUN git clone https://github.com/erxes/erxes-api.git .
+RUN git checkout develop
+RUN cp .env.sample .env && yarn install
+EXPOSE 3100
+CMD ["yarn", "dev"]
+```
+
+###erxes-widgets
+
+```YAML
+FROM node:8-slim
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-widgets/
+RUN git clone https://github.com/erxes/erxes-widgets.git .
+RUN git checkout develop
+RUN cp .env.sample .env && yarn install
+EXPOSE 3200
+CMD ["yarn", "dev"]
+```
+
+###erxes-app-api
+
+###erxes-api
+
+```YAML
+FROM node:8-slim
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-app-api/
+RUN git clone https://github.com/erxes/erxes-app-api.git .
+RUN git checkout develop
+RUN cp .env.sample .env && yarn install
+EXPOSE 3300
+CMD ["yarn", "dev"]
+```
