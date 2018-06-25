@@ -88,9 +88,9 @@ services:
       - "127.0.0.1:6379:6379"
     networks:
       - erxes-net
-    # Redis will save its data into /redisdata folder.
+    # Redis will save its data into ./redisdata folder.
     volumes:
-      - /redisdata:/data
+      - ./redisdata:/data
 
   mongo:
     image: mongo:3.4
@@ -100,9 +100,9 @@ services:
       - "127.0.0.1:27017:27017"
     networks:
       - erxes-net
-    # MongoDB will save its data into /mongodata folder.
+    # MongoDB will save its data into ./mongodata folder.
     volumes:
-      - /mongodata:/data/db
+      - ./mongodata:/data/db
 
 networks:
   erxes-net:
