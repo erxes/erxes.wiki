@@ -1,10 +1,104 @@
-## [Docker hub](https://www.docker.com/)
+## [Demo ready version](https://hub.docker.com/u/erxes/)
 
-Pull images from [dockerhub](https://hub.docker.com/u/erxes/) and running all servers on [docker compose](https://docs.docker.com/compose/overview/).
-```Shell
-docker-compose -f scripts/docker-compose.yml up
+These images includes nodejs, yarn, git source code. If you want to try out erxes app on your machine, you don't have to clone this repository or install additional software on your machine. With the help of [Docker](https://docs.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) we can start our application in a seconds without any additional configuration.
+
+1. Create a new directory somewhere on your machine
+2. Save this file as _docker-compose.yml_
+3. Run **docker-compose up**
+
+
+By default:
+* erxes main app will run on port 3000
+* erxes-api will run on port 3100
+* erxes-widgets will run on port 3200
+* erxes-app-api will run on port 3300
+
+```YAML
+version: "3.5"
+services:
+
+  erxes:
+    image: erxes/erxes:latest
+    container_name: erxes
+    # If you want to change default env configs, uncomment lines and make changes.
+    #environment:
+    #  - REACT_APP_CDN_HOST=http://your_ip:3200
+    #  - REACT_APP_API_URL=http://your_ip:3300
+    #  - REACT_APP_API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    ports:
+      - 3000:3000
+    networks:
+      - erxes-net
+
+  erxes-api:
+    image: erxes/erxes-api:latest
+    container_name: erxes-api
+    # If you want to change default env configs, uncomment lines and make changes.
+    environment:
+    #  - APP_API_URL=http://your_ip:3300/graphql
+      - MONGO_URL=mongodb://mongo/erxes
+    ports:
+      - 3100:3100
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - erxes-net
+
+  erxes-app-api:
+    image: erxes/erxes-app-api:latest
+    container_name: erxes-app-api
+    # If you want to change default env configs, uncomment lines and make changes.
+    environment:
+      - REDIS_HOST=redis
+      - MONGO_URL=mongodb://mongo/erxes
+    #  - DOMAIN='http://your_ip:3300'
+    #  - MAIN_APP_DOMAIN=http://your_ip:3000
+    ports:
+      - 3300:3300
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - erxes-net
+
+  erxes-widgets:
+    image: erxes/erxes-widgets:latest
+    container_name: erxes-widgets
+    # If you want to change default env configs, uncomment lines and make changes.
+    #environment:
+    #  - ROOT_URL=http://your_ip:3200
+    #  - APP_API_URL=http://your_ip:3300
+    #  - API_GRAPHQL_URL=http://your_ip:3100
+    #  - API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    ports:
+      - 3200:3200
+    networks:
+      - erxes-net
+
+  redis:
+    image: redis:4-alpine
+    container_name: redis
+    ports:
+      - 6379:6379
+    networks:
+      - erxes-net
+    # Redis will save its data into /redisdata folder.
+    volumes:
+      - /redisdata:/data
+
+  mongo:
+    image: mongo:3.4
+    container_name: mongo
+    ports:
+      - 27017:27017
+    networks:
+      - erxes-net
+    # MongoDB will save its data into /mongodata folder.
+    volumes:
+      - /mongodata:/data/db
+
+networks:
+  erxes-net:
+    driver: bridge
 ```
-
-Running servers from [mounted path](https://docs.docker.com/compose/compose-file/#volumes) where source code located.
-```Shell
-docker-compose -f scripts/docker-compose-v.yml up
