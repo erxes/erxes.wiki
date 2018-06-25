@@ -5,8 +5,7 @@ These images includes nodejs, yarn, git source code. If you want to try out erxe
 1. Create a new directory somewhere on your machine
 2. Save this file as _docker-compose.yml_
 3. Run **docker-compose up**
-
-
+## ## 
 By default:
 * erxes main app will run on port 3000
 * erxes-api will run on port 3100
