@@ -118,7 +118,7 @@ networks:
 
 If you have trouble running erxes docker images, feel free to open [issue](https://github.com/erxes/erxes/issues).
 
-Note: These latest Docker images are only meant for local host. Since development build is different than production build and it's not fully configured to work on remote machine. I believe this can be fixed for sure.
+**Note**: These latest Docker images are only meant for local host. Since development build is different than production build and it's not fully configured to work on remote machine. I believe this can be fixed for sure.
 
 In the next few days I will upload production ready images and update wiki pages for further instructions.
 
