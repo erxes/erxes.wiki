@@ -7,7 +7,7 @@ All you have to do is [docker](https://docs.docker.com/) and [docker-compose](ht
 
 This repository is the main web app of the erxes platform that consists of 3 other repositories:
 
-- [WIDGETS-API](https://github.com/erxes/erxes-widgets-api) - The GraphQL server shared by the erxes apps and widgets.
+- [Widgets-API](https://github.com/erxes/erxes-widgets-api) - The GraphQL server shared by the erxes apps and widgets.
 - [Widgets](https://github.com/erxes/erxes-widgets) - Embeddable widget scripts server for erxes
 - [API](https://github.com/erxes/erxes-api) - API for erxes administration app
 
