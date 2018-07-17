@@ -7,9 +7,9 @@ All you have to do is [docker](https://docs.docker.com/) and [docker-compose](ht
 
 This repository is the main web app of the erxes platform that consists of 3 other repositories:
 
-- [API](https://github.com/erxes/erxes-api) - The GraphQL server shared by the erxes apps and widgets.
+- [WIDGETS-API](https://github.com/erxes/erxes-widgets-api) - The GraphQL server shared by the erxes apps and widgets.
 - [Widgets](https://github.com/erxes/erxes-widgets) - Embeddable widget scripts server for erxes
-- [App-API](https://github.com/erxes/erxes-app-api) - API for erxes administration app
+- [API](https://github.com/erxes/erxes-api) - API for erxes administration app
 
 ## Automatic installation script
 Below script will clone all of erxes platform repositories and install necessary dependencies, required tools on your system.
@@ -67,12 +67,12 @@ go back to main erxes directory
 
 ***
 
-### erxes API
+### erxes WIDGETS-API
 
 Clone erxes-api repository and install its dependencies:
 ```Shell
-git clone https://github.com/erxes/erxes-api.git
-cd erxes-api
+git clone https://github.com/erxes/erxes-widgets-api.git
+cd erxes-widgets-api
 yarn install
 ```
 
@@ -129,12 +129,12 @@ go back to main erxes directory
 
 ***
 
-### erxes App-API
+### erxes API
 
 Clone erxes-app-api repository and install its dependencies:
 ```Shell
-git clone https://github.com/erxes/erxes-app-api.git
-cd erxes-app-api
+git clone https://github.com/erxes/erxes-api.git
+cd erxes-api
 yarn install
 ```
 
@@ -164,7 +164,7 @@ cp .env.sample .env
 
 This configuration matches with the default configurations of other erxes platform repositories. For the first time run, you don't need to modify it.
 
-By default erxes database is empty. To generate login credentials run following command in erxes-app-api directory.
+By default erxes database is empty. To generate login credentials run following command in erxes-api directory.
 
 `yarn loadInitialData`
 
