@@ -7,7 +7,7 @@ These images includes nodejs, yarn, git source code. If you want to try out erxe
 3. Run **docker-compose up**
 4. Now all we need to do is create admin account for erxes app.
 
-`docker exec -it erxes-app-api bash` - run this command and you'll enter into erxes-app-api container.
+`docker exec -it erxes-api bash` - run this command and you'll enter into erxes-api container.
 
 `yarn initProject` - script will create admin account for you.
 
@@ -16,9 +16,9 @@ These images includes nodejs, yarn, git source code. If you want to try out erxe
 ## ## 
 By default:
 * erxes main app will run on port 3000
-* erxes-api will run on port 3100
+* erxes-widgets-api will run on port 3100
 * erxes-widgets will run on port 3200
-* erxes-app-api will run on port 3300
+* erxes-api will run on port 3300
 
 ```YAML
 version: "3.5"
@@ -30,20 +30,20 @@ services:
     # If you want to change default env configs, uncomment lines and make changes.
     #environment:
     #  - REACT_APP_CDN_HOST=http://your_ip:3200
-    #  - REACT_APP_API_URL=http://your_ip:3300
-    #  - REACT_APP_API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    #  - REACT_API_URL=http://your_ip:3300
+    #  - REACT_API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
     ports:
     # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
       - "127.0.0.1:3000:3000"
     networks:
       - erxes-net
 
-  erxes-api:
-    image: erxes/erxes-api:latest
-    container_name: erxes-api
+  erxes-widgets-api:
+    image: erxes/erxes-widgets-api:latest
+    container_name: erxes-widgets-api
     # If you want to change default env configs, uncomment lines and make changes.
     environment:
-    #  - APP_API_URL=http://your_ip:3300/graphql
+    #  - MAIN_API_URL=http://your_ip:3300/graphql
       - MONGO_URL=mongodb://mongo/erxes
     # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
     ports:
@@ -54,9 +54,9 @@ services:
     networks:
       - erxes-net
 
-  erxes-app-api:
-    image: erxes/erxes-app-api:latest
-    container_name: erxes-app-api
+  erxes-api:
+    image: erxes/erxes-api:latest
+    container_name: erxes-api
     # If you want to change default env configs, uncomment lines and make changes.
     environment:
       - REDIS_HOST=redis
@@ -78,7 +78,7 @@ services:
     # If you want to change default env configs, uncomment lines and make changes.
     #environment:
     #  - ROOT_URL=http://your_ip:3200
-    #  - APP_API_URL=http://your_ip:3300
+    #  - MAIN_API_URL=http://your_ip:3300
     #  - API_GRAPHQL_URL=http://your_ip:3100
     #  - API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
     # You may don't want to open your service to internet, if you want to open the docker service on your LAN just change the IP
@@ -143,7 +143,7 @@ EXPOSE 3000
 CMD ["yarn", "start"]
 ```
 
-### erxes-api
+### erxes-widgets-api
 
 ```Dockerfile
 FROM node:8-slim
@@ -152,8 +152,8 @@ RUN apt-get update && \
     apt-get install -y \
     git && \
     rm -rf /var/lib/apt/lists/*
-WORKDIR /erxes-api/
-RUN git clone https://github.com/erxes/erxes-api.git .
+WORKDIR /erxes-widgets-api/
+RUN git clone https://github.com/erxes/erxes-widgets-api.git .
 RUN git checkout develop
 RUN cp .env.sample .env && yarn install
 EXPOSE 3100
@@ -177,7 +177,7 @@ EXPOSE 3200
 CMD ["yarn", "dev"]
 ```
 
-### erxes-app-api
+### erxes-api
 
 ```Dockerfile
 FROM node:8-slim
@@ -186,8 +186,8 @@ RUN apt-get update && \
     apt-get install -y \
     git && \
     rm -rf /var/lib/apt/lists/*
-WORKDIR /erxes-app-api/
-RUN git clone https://github.com/erxes/erxes-app-api.git .
+WORKDIR /erxes-api/
+RUN git clone https://github.com/erxes/erxes-api.git .
 RUN git checkout develop
 RUN cp .env.sample .env && yarn install
 EXPOSE 3300
