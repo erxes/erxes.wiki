@@ -67,7 +67,7 @@ go back to main erxes directory
 
 ***
 
-### erxes WIDGETS-API
+### erxes Widgets-API
 
 Clone erxes-api repository and install its dependencies:
 ```Shell
