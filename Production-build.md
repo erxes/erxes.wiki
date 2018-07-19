@@ -6,7 +6,7 @@ In [Installation](https://github.com/erxes/erxes/wiki/Installation) page we ment
 
 Unlike development mode there is no server running at `localhost:3000`. Instead you can serve the `build` folder with your favorite HTTP web server like nginx or apache etc.
 
-### erxes-api , erxes-app-api , erxes-widgets
+### erxes-api , erxes-widgets-api , erxes-widgets
 `yarn build` command will compile production use ready optimized `dist` folder.
 
 `yarn start ` command will run production server.
