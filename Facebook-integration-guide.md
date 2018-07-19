@@ -1,7 +1,7 @@
 Erxes app can be integrated with facebook developer API and that means we can receive our Facebook pages' inbox messages directly to our erxes app's inbox. With the help of Facebook developer API we have many more possibilities, like receiving notifications about page comment, page post feed etc. There is an active development process going on this subject.
 
 Requirements: 
-- working sub domain with SSL pointing to your erxes-app-api server.
+- working sub domain with SSL pointing to your erxes-api server.
 - facebook app's owner also must be an admin of facebook page that's going to connect.
 
 First of all, we need to create facebook app and subscribe pages we want to connect to erxes app.
@@ -10,11 +10,11 @@ First of all, we need to create facebook app and subscribe pages we want to conn
 
 1. Go to https://developers.facebook.com and create new app.
 2. Go to Products + and click on Messenger set up.
-3. Now go to your `erxes-app-api` directory and open `.env` file and edit the line:
+3. Now go to your `erxes-api` directory and open `.env` file and edit the line:
 `FACEBOOK='[{"id":"Write here your facebook app id like: 383180935491012","name":"Write here your facebook application's name","verifyToken":"Write here your facebook app id again","accessToken":"Leave this unchanged for now. Copy paste access token from Step 9 here."}]'`
 4. Go to Messenger - Settings page and click on Set up webhooks fill the following:
 
-Callback URL - https://erxesappapi.yourdomain.com/service/facebook/yourfacebookAppIDhere/webhook-callback
+Callback URL - https://erxesapi.yourdomain.com/service/facebook/yourfacebookAppIDhere/webhook-callback
 
 Verify Token - your app id
 
@@ -32,5 +32,5 @@ click verify and save.
 - pages_show_list
 - manage_pages
 8. Click on blue information button after Access Token and select Open in **Access Token Tool**.
-9. Click on **Extend Access Token** button and copy paste the new long-lived access token into `erxes-app-api/.env` file. Rebuild and restart the app-api server.
+9. Click on **Extend Access Token** button and copy paste the new long-lived access token into `erxes-api/.env` file. Rebuild and restart the api server.
 10. Go to `erxes settings - integrations - add facebook page` fill the form and select the pages you want to connect. (Make sure you create new brand beforehand)
