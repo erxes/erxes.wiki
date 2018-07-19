@@ -40,10 +40,10 @@ To run processes in background and manage them we use [PM2](http://pm2.keymetric
 `pm2 start dist --name "erxes-widgets"`
 
 ---
-**start erxes-app-api**
+**start erxes-widgets-api**
 
-`cd ../erxes-app-api`
+`cd ../erxes-widgets-api`
 
 `yarn build`
 
-`pm2 start dist --name "erxes-app-api"`
+`pm2 start dist --name "erxes-widgets-api"`
