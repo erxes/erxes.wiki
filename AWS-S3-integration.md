@@ -1,4 +1,4 @@
-1. Configure AWS account settings in `erxes-app-api/.env` like below
+1. Configure AWS account settings in `erxes-api/.env` like below
 
 ```Shell
 AWS_ACCESS_KEY_ID='your aws account access key id'
