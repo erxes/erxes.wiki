@@ -17,7 +17,7 @@ go to https://twitter.com/settings/safety and select `Receive Direct Messages fr
 - Callback URL: https://erxes.domain.com/service/oauth/twitter_callback
 3. Go to Permissions tab and select Read, Write and Access direct messages. Don't forget to Update settings button.
 4. Go to Keys and Access Tokens tab and copy:
-Consumer Key (API Key), Consumer Secret (API Secret) values to `erxes-app-api/.env` file.
+Consumer Key (API Key), Consumer Secret (API Secret) values to `erxes-api/.env` file.
 
 Your .env should look like:
 
