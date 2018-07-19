@@ -14,9 +14,9 @@ server {
     }
 }
 
-# erxes-api , assuming it's running on 3100 port.
+# erxes-widgets-api , assuming it's running on 3100 port.
 server {
-    server_name erxes-api.domain.com;
+    server_name erxes-widgets-api.domain.com;
     listen 80;
 
     location / {
@@ -44,9 +44,9 @@ server {
     }
 }
 
-# erxes-app-api , assuming it's running on 3300 port.
+# erxes-api , assuming it's running on 3300 port.
 server {
-    server_name erxes-app-api.domain.com;
+    server_name erxes-api.domain.com;
     listen 80;
 
     location / {
