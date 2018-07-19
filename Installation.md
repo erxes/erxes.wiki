@@ -69,7 +69,7 @@ go back to main erxes directory
 
 ### erxes Widgets-API
 
-Clone erxes-api repository and install its dependencies:
+Clone erxes-widgets-api repository and install its dependencies:
 ```Shell
 git clone https://github.com/erxes/erxes-widgets-api.git
 cd erxes-widgets-api
@@ -131,7 +131,7 @@ go back to main erxes directory
 
 ### erxes API
 
-Clone erxes-app-api repository and install its dependencies:
+Clone erxes-api repository and install its dependencies:
 ```Shell
 git clone https://github.com/erxes/erxes-api.git
 cd erxes-api
@@ -166,7 +166,7 @@ This configuration matches with the default configurations of other erxes platfo
 
 By default erxes database is empty. To generate login credentials run following command in erxes-api directory.
 
-`yarn loadInitialData`
+`yarn initProject`
 
 This script will populate database with dummy data. You can now login using:
 
