@@ -25,7 +25,7 @@ version: "3.5"
 services:
 
   erxes:
-    image: erxes/erxes:latest
+    image: erxes/erxes:latest-demo
     container_name: erxes
     # If you want to change default env configs, uncomment lines and make changes.
     #environment:
@@ -39,7 +39,7 @@ services:
       - erxes-net
 
   erxes-widgets-api:
-    image: erxes/erxes-widgets-api:latest
+    image: erxes/erxes-widgets-api:latest-demo
     container_name: erxes-widgets-api
     # If you want to change default env configs, uncomment lines and make changes.
     environment:
@@ -55,7 +55,7 @@ services:
       - erxes-net
 
   erxes-api:
-    image: erxes/erxes-api:latest
+    image: erxes/erxes-api:latest-demo
     container_name: erxes-api
     # If you want to change default env configs, uncomment lines and make changes.
     environment:
@@ -73,7 +73,7 @@ services:
       - erxes-net
 
   erxes-widgets:
-    image: erxes/erxes-widgets:latest
+    image: erxes/erxes-widgets:latest-demo
     container_name: erxes-widgets
     # If you want to change default env configs, uncomment lines and make changes.
     #environment:
@@ -117,10 +117,6 @@ networks:
 ```
 
 If you have trouble running erxes docker images, feel free to open [issue](https://github.com/erxes/erxes/issues).
-
-**Note**: These latest Docker images are only meant for local host. Since development build is different than production build and it's not fully configured to work on remote machine. I believe this can be fixed for sure.
-
-In the next few days I will upload production ready images and update wiki pages for further instructions.
 
 ***
 
