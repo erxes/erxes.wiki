@@ -189,3 +189,178 @@ RUN cp .env.sample .env && yarn install
 EXPOSE 3300
 CMD ["yarn", "dev"]
 ```
+
+## [Production ready version](https://hub.docker.com/u/erxes/)
+
+### nginx
+
+Overwrite `/etc/nginx/nginx.conf` with:
+```
+user  nginx;
+worker_processes  1;
+worker_rlimit_nofile 100000;
+
+error_log  /var/log/nginx/error.log warn;
+pid        /var/run/nginx.pid;
+
+
+events {
+    worker_connections 1024;
+}
+
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  /var/log/nginx/access.log  main;
+
+    sendfile on;
+    tcp_nopush on;
+    tcp_nodelay on;
+
+    server_tokens off;
+
+    keepalive_timeout 30;
+
+    gzip  on;
+    gzip_disable "msie6";
+
+    gzip_vary on;
+    gzip_proxied expired no-cache no-store private auth;
+    gzip_comp_level 4;
+    gzip_buffers 16 8k;
+    gzip_http_version 1.1;
+    gzip_min_length 1000;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+
+    include /etc/nginx/conf.d/*.conf;
+
+    reset_timedout_connection on;
+}
+```
+
+Overwrite `/etc/nginx/conf.d/default.conf` with
+
+```
+server {
+    listen       80;
+    server_name  erxes.domain;
+    root   /usr/share/nginx/html;
+    index  index.html index.htm;
+
+    location / {
+        try_files $uri /index.html;
+    }
+}
+```
+
+### erxes
+
+```Dockerfile
+FROM node:8-slim as build-deps
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes/
+RUN git clone https://github.com/erxes/erxes.git .
+RUN git checkout develop
+RUN cp .env.sample .env
+RUN yarn
+ENV NODE_ENV=production
+ENV REACT_APP_CDN_HOST=http://erxes-widgets-url
+ENV REACT_APP_API_URL=http://erxes-api-url
+ENV REACT_APP_API_SUBSCRIPTION_URL=ws://erxes-api-url/subscriptions
+RUN yarn build
+
+FROM nginx:stable
+COPY nginx.conf /etc/nginx/
+COPY default.conf /etc/nginx/conf.d/
+COPY --from=build-deps /erxes/build /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+### erxes-api
+
+```Dockerfile
+FROM node:8-slim as build-deps
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-api/
+RUN git clone https://github.com/erxes/erxes-api.git .
+RUN git checkout develop
+RUN yarn && yarn build
+RUN mkdir /erxes-api/prod
+RUN rsync -a /erxes-api/dist /erxes-api/prod/
+RUN rsync -a /erxes-api/node_modules /erxes-api/prod/
+RUN rsync /erxes-api/package.json /erxes-api/prod/
+RUN rsync /erxes-api/.env.sample /erxes-api/prod/.env
+
+FROM node:8-slim
+WORKDIR /erxes-api/
+COPY --from=build-deps /erxes-api/prod /erxes-api
+EXPOSE 3300
+CMD ["yarn", "start"]
+```
+
+### erxes-widgets
+
+
+```Dockerfile
+FROM node:8-slim as build-deps
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-widgets/
+RUN git clone https://github.com/erxes/erxes-widgets.git .
+RUN git checkout develop
+RUN yarn && yarn build
+RUN mkdir /erxes-widgets/prod
+RUN rsync -a /erxes-widgets/dist /erxes-widgets/prod/
+RUN rsync -a /erxes-widgets/node_modules /erxes-widgets/prod/
+RUN rsync /erxes-widgets/package.json /erxes-widgets/prod/
+RUN rsync /erxes-widgets/.env.sample /erxes-widgets/prod/.env
+
+FROM node:8-slim
+WORKDIR /erxes-widgets/
+COPY --from=build-deps /erxes-widgets/prod /erxes-widgets
+EXPOSE 3200
+CMD ["yarn", "start"]
+```
+### erxes-widgets-api
+
+```Dockerfile
+FROM node:8-slim as build-deps
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && \
+    apt-get install -y \
+    git && \
+    rm -rf /var/lib/apt/lists/*
+WORKDIR /erxes-widgets-api/
+RUN git clone https://github.com/erxes/erxes-widgets-api.git .
+RUN git checkout develop
+RUN yarn && yarn build
+RUN mkdir /erxes-widgets-api/prod
+RUN rsync -a /erxes-widgets-api/dist /erxes-widgets-api/prod/
+RUN rsync -a /erxes-widgets-api/node_modules /erxes-widgets-api/prod/
+RUN rsync /erxes-widgets-api/package.json /erxes-widgets-api/prod/
+RUN rsync /erxes-widgets-api/.env.sample /erxes-widgets-api/prod/.env
+
+FROM node:8-slim
+WORKDIR /erxes-widgets-api/
+COPY --from=build-deps /erxes-widgets-api/prod /erxes-widgets-api
+EXPOSE 3100
+CMD ["yarn", "start"]
+```
