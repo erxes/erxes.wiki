@@ -192,9 +192,13 @@ CMD ["yarn", "dev"]
 
 ## [Production ready version](https://hub.docker.com/u/erxes/)
 
+***
+
+Dockerfiles used to create these production ready images.
+
 ### nginx
 
-Overwrite `/etc/nginx/nginx.conf` with:
+example `/etc/nginx/nginx.conf` file:
 ```
 user  nginx;
 worker_processes  1;
@@ -244,7 +248,7 @@ http {
 }
 ```
 
-Overwrite `/etc/nginx/conf.d/default.conf` with
+example `/etc/nginx/conf.d/default.conf` file:
 
 ```
 server {
