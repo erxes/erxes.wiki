@@ -310,10 +310,10 @@ ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-api.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-api/prod
-RUN rsync -a /erxes-api/dist /erxes-api/prod/
-RUN rsync -a /erxes-api/node_modules /erxes-api/prod/
-RUN rsync /erxes-api/package.json /erxes-api/prod/
-RUN rsync /erxes-api/.env.sample /erxes-api/prod/.env
+RUN rsync -a /erxes-api/dist /erxes-api/prod/ && \
+    rsync -a /erxes-api/node_modules /erxes-api/prod/ && \
+    rsync /erxes-api/package.json /erxes-api/prod/ && \
+    rsync /erxes-api/.env.sample /erxes-api/prod/.env
 
 FROM node:8-slim
 WORKDIR /erxes-api/
@@ -336,10 +336,10 @@ ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-widgets/prod
-RUN rsync -a /erxes-widgets/dist /erxes-widgets/prod/
-RUN rsync -a /erxes-widgets/node_modules /erxes-widgets/prod/
-RUN rsync /erxes-widgets/package.json /erxes-widgets/prod/
-RUN rsync /erxes-widgets/.env.sample /erxes-widgets/prod/.env
+    rsync -a /erxes-widgets/dist /erxes-widgets/prod/ && \
+    rsync -a /erxes-widgets/node_modules /erxes-widgets/prod/ && \
+    rsync /erxes-widgets/package.json /erxes-widgets/prod/ && \
+    rsync /erxes-widgets/.env.sample /erxes-widgets/prod/.env
 
 FROM node:8-slim
 WORKDIR /erxes-widgets/
@@ -361,10 +361,10 @@ ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets-api.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-widgets-api/prod
-RUN rsync -a /erxes-widgets-api/dist /erxes-widgets-api/prod/
-RUN rsync -a /erxes-widgets-api/node_modules /erxes-widgets-api/prod/
-RUN rsync /erxes-widgets-api/package.json /erxes-widgets-api/prod/
-RUN rsync /erxes-widgets-api/.env.sample /erxes-widgets-api/prod/.env
+RUN rsync -a /erxes-widgets-api/dist /erxes-widgets-api/prod/ && \
+    rsync -a /erxes-widgets-api/node_modules /erxes-widgets-api/prod/ && \
+    rsync /erxes-widgets-api/package.json /erxes-widgets-api/prod/ && \
+    rsync /erxes-widgets-api/.env.sample /erxes-widgets-api/prod/.env
 
 FROM node:8-slim
 WORKDIR /erxes-widgets-api/
