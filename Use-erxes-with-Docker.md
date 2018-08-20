@@ -196,7 +196,12 @@ CMD ["yarn", "dev"]
 
 Dockerfiles used to create these production ready images.
 
+Use command `docker build -t yourid/erxes --build-arg CACHEBUST=$(date +%s) .` to build the image.
+- [Ref1](https://github.com/moby/moby/issues/1996#issuecomment-172606763),  [Ref2](http://dev.im-bot.com/docker-select-caching/)
+
 ### nginx
+
+_Place nginx.conf, default.conf files in the same directory as Dockerfile of erxes._
 
 example `/etc/nginx/nginx.conf` file:
 ```
@@ -273,10 +278,9 @@ RUN apt-get update && \
     git && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /erxes/
-ARG CACHEBUST=1  #docker build -t your-image --build-arg CACHEBUST=$(date +%s) . - See https://github.com/moby/moby/issues/1996#issuecomment-172606763 Src - http://dev.im-bot.com/docker-select-caching/
-RUN git clone https://github.com/erxes/erxes.git .
-RUN git checkout develop
-RUN cp .env.sample .env
+ARG CACHEBUST=1
+RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes.git . && \
+    cp .env.sample .env
 RUN yarn
 ENV NODE_ENV=production
 ENV REACT_APP_CDN_HOST=http://erxes-widgets-url
@@ -302,8 +306,8 @@ RUN apt-get update && \
     git && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /erxes-api/
-RUN git clone https://github.com/erxes/erxes-api.git .
-RUN git checkout develop
+ARG CACHEBUST=1
+RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-api.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-api/prod
 RUN rsync -a /erxes-api/dist /erxes-api/prod/
@@ -320,7 +324,6 @@ CMD ["yarn", "start"]
 
 ### erxes-widgets
 
-
 ```Dockerfile
 FROM node:8-slim as build-deps
 ARG DEBIAN_FRONTEND=noninteractive
@@ -329,8 +332,8 @@ RUN apt-get update && \
     git && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /erxes-widgets/
-RUN git clone https://github.com/erxes/erxes-widgets.git .
-RUN git checkout develop
+ARG CACHEBUST=1
+RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-widgets/prod
 RUN rsync -a /erxes-widgets/dist /erxes-widgets/prod/
@@ -354,8 +357,8 @@ RUN apt-get update && \
     git && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /erxes-widgets-api/
-RUN git clone https://github.com/erxes/erxes-widgets-api.git .
-RUN git checkout develop
+ARG CACHEBUST=1
+RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets-api.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-widgets-api/prod
 RUN rsync -a /erxes-widgets-api/dist /erxes-widgets-api/prod/
