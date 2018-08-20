@@ -196,7 +196,7 @@ CMD ["yarn", "dev"]
 
 Dockerfiles used to create these production ready images.
 
-Use command `docker build -t yourid/erxes --build-arg CACHEBUST=$(date +%s) .` to build the image.
+Use command `docker build -t yourid/erxes --build-arg CACHEBUST=$(date +%s) .` to build the image without cache.
 - [Ref1](https://github.com/moby/moby/issues/1996#issuecomment-172606763),  [Ref2](http://dev.im-bot.com/docker-select-caching/)
 
 ### nginx
