@@ -273,6 +273,7 @@ RUN apt-get update && \
     git && \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /erxes/
+ARG CACHEBUST=1  #docker build -t your-image --build-arg CACHEBUST=$(date +%s) . - See https://github.com/moby/moby/issues/1996#issuecomment-172606763 Src - http://dev.im-bot.com/docker-select-caching/
 RUN git clone https://github.com/erxes/erxes.git .
 RUN git checkout develop
 RUN cp .env.sample .env
