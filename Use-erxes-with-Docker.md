@@ -336,7 +336,7 @@ ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets.git .
 RUN yarn && yarn build
 RUN mkdir /erxes-widgets/prod
-    rsync -a /erxes-widgets/dist /erxes-widgets/prod/ && \
+RUN rsync -a /erxes-widgets/dist /erxes-widgets/prod/ && \
     rsync -a /erxes-widgets/node_modules /erxes-widgets/prod/ && \
     rsync /erxes-widgets/package.json /erxes-widgets/prod/ && \
     rsync /erxes-widgets/.env.sample /erxes-widgets/prod/.env
