@@ -1,4 +1,4 @@
-There are a couple of pre-reqs for running Erxes. This page outlines how to quickly install the things needed on an Ubuntu 16.04 server.
+There are a couple of pre-reqs for running _**erxes**_. This page outlines how to quickly install the things needed on an Ubuntu 16.04 server.
 
 ## Install Git
 ```Shell
