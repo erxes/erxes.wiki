@@ -6,7 +6,7 @@ Most basic Nginx configuration would be:
 server {
     server_name erxes.domain.com;
     listen 80;
-    root /path/to/erxes/build;
+    root /path/to/erxes.io/erxes/build;
     index index.html;
 
     location / {
