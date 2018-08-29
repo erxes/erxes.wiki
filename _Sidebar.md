@@ -16,6 +16,5 @@
 * [[Contributing]]
 ---
 **Production Use**
-* [[Production build]]
 * [[Running behind Nginx]]
 * [[Using PM2 to daemonize processes]]
