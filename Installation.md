@@ -11,7 +11,7 @@ This repository is the main web app of the erxes platform that consists of 3 oth
 - [API](https://github.com/erxes/erxes-api) - API for erxes administration app
 
 ## Installation
-Below script will create erxes directory, clone all of erxes platform repositories and install dependencies.
+Below script will create a directory named **erxes.io**, clone all of erxes platform repositories and install dependencies.
 
 ```Shell
   curl https://raw.githubusercontent.com/erxes/erxes/master/scripts/install.sh | sh
@@ -55,6 +55,7 @@ This is how the erxes directory should look like similar to this:
 _I've listed only important files to run erxes at the moment._
 ```
 erxes
+├── ecosystem.json
 ├── erxes
 │   ├── .env
 │   ├── node_modules
@@ -79,10 +80,20 @@ erxes
 │   ├── server
 └── erxes-widgets-api
     ├── .env
-│   ├── node_modules
+    ├── node_modules
     ├── package.json
     ├── scripts
     └── src
+```
+**Development server**
+
+Run `yarn dev` in erxes-widgets-api, erxes-widgets, erxes-api folders.
+
+Run `yarn start` in erxes folder.
+
+**Production server**
+```
+PM2 start ecosystem.json
 ```
 
 ##
