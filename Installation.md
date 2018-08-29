@@ -98,6 +98,3 @@ Run `yarn build` in erxes, erxes-api, erxes-widgets, erxes-widgets-api folders t
 cd erxes.io
 PM2 start ecosystem.json
 ```
-
-##
-For production use, please see the [following](https://github.com/erxes/erxes/wiki/Production-build) wiki page.
