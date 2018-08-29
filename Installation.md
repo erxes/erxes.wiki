@@ -94,7 +94,7 @@ Run `yarn start` in erxes folder.
 **Production server**
 
 Run `yarn build` in erxes, erxes-api, erxes-widgets, erxes-widgets-api folders to create production optimized build files.
-```
+```Shell
 cd erxes.io
 PM2 start ecosystem.json
 ```
