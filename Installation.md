@@ -11,13 +11,13 @@ This repository is the main web app of the erxes platform that consists of 3 oth
 - [API](https://github.com/erxes/erxes-api) - API for erxes administration app
 
 ## Installation
-Below script will create a directory named **erxes.io**, clone all of erxes platform repositories and install dependencies.
+Below script will create a directory named **erxes.io**, clone all of erxes platform repositories and install dependencies. Make sure MongoDB and Redis server are running before running the script.
 
 ```Shell
   curl https://raw.githubusercontent.com/erxes/erxes/master/scripts/install.sh | sh
 ```
 
-Following softwares are required to run **erxes**. If you haven't installed them yet, please go to following installation instructions or check our [Prerequisites](https://github.com/erxes/erxes/wiki/Prerequisites) page. Make sure they're successfully running before starting erxes app.
+Following softwares are required to run **erxes**. If you haven't installed them yet, please go to following installation instructions or check our [Prerequisites](https://github.com/erxes/erxes/wiki/Prerequisites) page.
 
 - [MongoDB](https://docs.mongodb.com/manual/installation/)
 - [NodeJS](https://github.com/nodejs/node/wiki/Installation) version >= 6.x LTS
