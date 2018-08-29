@@ -2,7 +2,7 @@ Erxes application is configured to run in 4 separate modules and using separate 
 Most basic Nginx configuration would be:
 
 ```Shell
-# erxes
+# erxes , we'll serve React files directly from Nginx.
 server {
     server_name erxes.domain.com;
     listen 80;
