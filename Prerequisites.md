@@ -42,3 +42,9 @@ sudo apt-get update
 sudo apt-get install -y mongodb-org
 sudo service mongod start
 ```
+
+## Install PM2
+_**Optional**, but recommended in simple setup._
+```Shell
+sudo npm install -g pm2
+```
