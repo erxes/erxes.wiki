@@ -17,4 +17,3 @@
 ---
 **Production Use**
 * [[Running behind Nginx]]
-* [[Using PM2 to daemonize processes]]
