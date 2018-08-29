@@ -10,8 +10,8 @@ This repository is the main web app of the erxes platform that consists of 3 oth
 - [Widgets](https://github.com/erxes/erxes-widgets) - Embeddable widget scripts server for erxes
 - [API](https://github.com/erxes/erxes-api) - API for erxes administration app
 
-## Installation script
-Below script will clone all of erxes platform repositories and create default configuration files on your system.
+## Installation
+Below script will create erxes directory, clone all of erxes platform repositories and install dependencies.
 
 ```Shell
   curl https://raw.githubusercontent.com/erxes/erxes/master/scripts/install.sh | sh
@@ -47,6 +47,42 @@ This script will populate database with dummy data. You can now login using:
 ```
 u: admin@erxes.io
 p: p4$$w0rd
+```
+
+## Running erxes
+This is how the erxes directory should look like similar to this:
+
+_I've listed only important files to run erxes at the moment._
+```
+erxes
+├── erxes
+│   ├── .env
+│   ├── node_modules
+│   ├── package.json
+│   ├── public
+│   ├── scripts
+│   ├── src
+│   ├── stories
+├── erxes-api
+│   ├── .env
+│   ├── node_modules
+│   ├── package.json
+│   ├── scripts
+│   ├── src
+├── erxes-widgets
+│   ├── client
+│   ├── .env
+│   ├── node_modules
+│   ├── locales
+│   ├── package.json
+│   ├── scripts
+│   ├── server
+└── erxes-widgets-api
+    ├── .env
+│   ├── node_modules
+    ├── package.json
+    ├── scripts
+    └── src
 ```
 
 ##
