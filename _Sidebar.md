@@ -1,5 +1,6 @@
 **General**
 * [[Home]]
+* [[Prerequisites]]
 * **[[Installation]]**
 * [[Features]]
 * [[Requirements]]
