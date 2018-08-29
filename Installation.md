@@ -35,18 +35,11 @@ cp .env.sample .env
 
 This configuration matches with the default configurations of other erxes platform repositories. For the first time run, you don't need to modify it.
 
-By default erxes database is empty. To generate login credentials run following command in erxes-api directory.
-
-```Shell
-cd erxes-api
-yarn initProject
-```
-
-This script will populate database with dummy data. You can now login using:
+Default login credentials:
 
 ```
-u: admin@erxes.io
-p: p4$$w0rd
+username: admin@erxes.io
+password: erxes
 ```
 
 ## Running erxes
