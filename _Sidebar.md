@@ -3,7 +3,6 @@
 * [[Prerequisites]]
 * **[[Installation]]**
 * [[Features]]
-* [[Requirements]]
 * [[Use erxes with Docker]]
 ---
 **Integrations**
