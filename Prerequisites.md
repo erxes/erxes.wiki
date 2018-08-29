@@ -28,8 +28,8 @@ sudo apt-get update && sudo apt-get install yarn
 
 ## Install Redis server
 ```Shell
-sudo apt-get install redis
-sudo service redis start
+sudo apt-get install redis-server
+sudo service redis-server start
 ```
 
 ## Install MongoDB
