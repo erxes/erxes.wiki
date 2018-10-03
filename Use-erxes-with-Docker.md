@@ -281,11 +281,10 @@ WORKDIR /erxes/
 ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes.git . && \
     cp .env.sample .env
+RUN sed -i 's/localhost:3200/your-widgets-url/' .env && \
+    sed -i 's/localhost:3300/your-api-url/' .env && \
+    sed -i 's/http/https/' .env && sed -i 's/ws/wss/' .env   # Enable SSL, optional.
 RUN yarn
-ENV NODE_ENV=production
-ENV REACT_APP_CDN_HOST=http://erxes-widgets-url
-ENV REACT_APP_API_URL=http://erxes-api-url
-ENV REACT_APP_API_SUBSCRIPTION_URL=ws://erxes-api-url/subscriptions
 RUN yarn build
 
 FROM nginx:stable
