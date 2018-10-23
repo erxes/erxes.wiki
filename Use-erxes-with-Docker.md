@@ -307,6 +307,7 @@ RUN apt-get update && \
 WORKDIR /erxes-api/
 ARG CACHEBUST=1
 RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-api.git .
+RUN git clone -b develop --single-branch --depth 1 https://github.com/erxes/erxes-widgets-api.git /erxes-widgets-api/   # erxes-api is using some code from erxes-widgets-api project, so either symlink or project has to be cloned on parallel directory. 
 RUN yarn && yarn build
 RUN mkdir /erxes-api/prod
 RUN rsync -a /erxes-api/dist /erxes-api/prod/ && \
