@@ -8,6 +8,7 @@
 **Integrations**
 * [[Facebook integration guide]]
 * [[Twitter integration guide]]
+* [[Gmail integration guide]]
 * [[AWS S3 integration]]
 * [[AWS SES integration]]
 ---
