@@ -15,8 +15,8 @@ Enable gmail api:
 
 ```shell
 #.env
-GOOGLE_CLIENT_ID = '234373437285-77p7rqijgrr7cshd0hfa7tsrf19j4qa5.apps.googleusercontent.com'
-GOOGLE_CLIENT_SECRET = 'kE9hDkHqcA60TRbLg5rXd4yP'
+GOOGLE_CLIENT_ID = '234373437285-11asa2131kjk231231.apps.googleusercontent.com'
+GOOGLE_CLIENT_SECRET = 'kE9K8W8A9KJSADQPWE'
 ```
 Configure google cloud pub/sub:
 - Go to https://console.cloud.google.com/cloudpubsub/enableApi & select your project.
@@ -26,8 +26,15 @@ Configure google cloud pub/sub:
 - Then copy the topic & subscrition put it in erxes-api/.env file. It should looks like following example:
 ```shell
 #.env
-GOOGLE_TOPIC = "projects/nmtec.co:api-project-234373437285/topics/erxes"
-GOOGLE_SUPSCRIPTION_NAME = "projects/nmtec.co:api-project-234373437285/subscriptions/erxes-subscription"
+GOOGLE_TOPIC = "projects/myproject/topics/erxes-topic"
+GOOGLE_SUPSCRIPTION_NAME = "projects/myproject/subscriptions/erxes-subscription"
+```
+- Go to https://console.cloud.google.com/apis/credentials/serviceaccountkey
+- Select your project & create new service account with role as owner.
+- Download json file, put file path in erxes/.env file. It should looks like following example:
+```shell
+#.env
+GOOGLE_APPLICATION_CREDENTIALS = "/Users/user/Downloads/9bb5b70c121c.json"
 ```
 
 
