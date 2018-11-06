@@ -36,6 +36,8 @@ GOOGLE_SUPSCRIPTION_NAME = "projects/myproject/subscriptions/erxes-subscription"
 #.env
 GOOGLE_APPLICATION_CREDENTIALS = "/Users/user/Downloads/9bb5b70c121c.json"
 ```
+Add integration:
+- Go to erxes settings - integrations - add gmail. (Make sure you create new brand beforehand)
 
 
 
