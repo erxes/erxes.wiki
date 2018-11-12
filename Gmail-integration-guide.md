@@ -10,13 +10,14 @@ Creating google project:
 
 Enable gmail api:
 - Go to the APIs & Services/library & enable gmail api.
-- Go to the APIs & Services/credentials & create new `OAuth client ID` credentials. Select `Web application` & create.
+- Go to the APIs & Services/credentials & create new `OAuth client ID` credentials. Select `Web application` &  add `http://localhost:3000/service/oauth/gmail_callback` in `Authorized redirect URIs` & create.
 - Copy `Client ID` & `Client secret` paste in your erxes-api/.env file. It looks like following example:
 
 ```shell
 #.env
 GOOGLE_CLIENT_ID = '234373437285-11asa2131kjk231231.apps.googleusercontent.com'
 GOOGLE_CLIENT_SECRET = 'kE9K8W8A9KJSADQPWE'
+GMAIL_REDIRECT_URL = 'http://localhost:3000/service/oauth/gmail_callback'
 ```
 Configure google cloud pub/sub:
 - Go to https://console.cloud.google.com/cloudpubsub/enableApi & select your project.
