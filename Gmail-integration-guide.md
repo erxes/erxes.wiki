@@ -10,7 +10,7 @@ Creating google project:
 
 Enable gmail api:
 - Go to the APIs & Services/library & enable gmail api.
-- Go to the APIs & Services/credentials & create new credentials.
+- Go to the APIs & Services/credentials & create new `OAuth client ID` credentials. Select `Web application` & create.
 - Copy `Client ID` & `Client secret` paste in your erxes-api/.env file. It looks like following example:
 
 ```shell
@@ -22,7 +22,7 @@ Configure google cloud pub/sub:
 - Go to https://console.cloud.google.com/cloudpubsub/enableApi & select your project.
 - Enable api & create topic.
 - On the topic we must create subscription which is shown on the right of the topic as 3 dots. Select `New subscrition` & create.
-- Now grant publish rights on your topic. To do this, click on the topic & add member `serviceAccount:gmail-api-push@system.gserviceaccount.com` role as a pub/sub publisher.
+- Now grant publish rights on your topic. To do this, select `permissions` from the menu shown as a 3 dots & add member `serviceAccount:gmail-api-push@system.gserviceaccount.com` role as a pub/sub publisher.
 - Then copy the topic & subscrition put it in erxes-api/.env file. It should looks like following example:
 ```shell
 #.env
@@ -30,7 +30,7 @@ GOOGLE_TOPIC = "projects/myproject/topics/erxes-topic"
 GOOGLE_SUPSCRIPTION_NAME = "projects/myproject/subscriptions/erxes-subscription"
 ```
 - Go to https://console.cloud.google.com/apis/credentials/serviceaccountkey
-- Select your project & create new service account with role as owner.
+- Select your project & create new service account with role as project owner.
 - Download json file, put file path in erxes/.env file. It should looks like following example:
 ```shell
 #.env
