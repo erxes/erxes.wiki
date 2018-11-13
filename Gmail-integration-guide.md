@@ -10,7 +10,7 @@ Creating google project:
 
 Enable gmail api:
 - Go to the APIs & Services/library & enable gmail api.
-- Go to the APIs & Services/credentials & create new `OAuth client ID` credentials. Select `Web application` &  add `http://localhost:3000/service/oauth/gmail_callback` in `Authorized redirect URIs` & create.
+- Go to the APIs & Services/credentials & create new `OAuth client ID` credentials. If you see warning about `product name` follow the instruction, make it disappear. Afterwards select `Web application` &  add `http://localhost:3000/service/oauth/gmail_callback` in `Authorized redirect URIs` & create.
 - Copy `Client ID` & `Client secret` paste in your erxes-api/.env file. It looks like following example:
 
 ```shell
