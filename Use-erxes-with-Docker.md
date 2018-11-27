@@ -11,7 +11,7 @@ Try out erxes app on your machine under 1 minute, without installing additional 
 
 `yarn initProject` - script will create admin account for you.
 
-(username: admin@erxes.io , password: p4$$w0rd)
+(username: admin@erxes.io , password: erxes)
 
 ## ## 
 By default:
