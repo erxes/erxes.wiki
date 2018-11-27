@@ -10,8 +10,9 @@ Try out erxes app on your machine under 1 minute, without installing additional 
 `docker exec -it erxes-api bash` - run this command and you'll enter into erxes-api container.
 
 `yarn initProject` - script will create admin account for you.
-
+```
 (username: admin@erxes.io , password: erxes)
+```
 
 ## ## 
 By default:
