@@ -4,7 +4,7 @@ Try out erxes app on your machine under 5 minute, without installing additional 
 
 1. Create a new directory somewhere on your machine
 2. Save this file as `docker-compose.yml`
-3. Run **docker-compose up**
+3. Run **docker-compose up -d**
 4. Now all we need to do is create admin account for erxes app.
 
 `docker exec -it erxes-api bash` - run this command and you'll enter into erxes-api container.
