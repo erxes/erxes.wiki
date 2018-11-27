@@ -35,11 +35,10 @@ cp .env.sample .env
 
 This configuration matches with the default configurations of other erxes platform repositories. For the first time run, you don't need to modify it.
 
-Default login credentials:
 
+`cd erxes-api && yarn initProject` - script will create admin account for you.
 ```
-username: admin@erxes.io
-password: erxes
+(username: admin@erxes.io , password: erxes)
 ```
 
 ## Running erxes
