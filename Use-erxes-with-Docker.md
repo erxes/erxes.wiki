@@ -25,7 +25,7 @@ By default:
 version: "3"
 services:
   erxes:
-    image: erxes/erxes:develop-latest
+    image: erxes/erxes:docker-latest
     container_name: erxes
     environment:
       REACT_APP_CDN_HOST: http://localhost:3200
