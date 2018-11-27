@@ -7,14 +7,11 @@ _Erxes application is configured to run in 4 separate modules and using separate
 server {
     server_name erxes.domain.com;
     listen 80;
+    root /path/to/erxes.io/erxes/build;
+    index index.html;
 
     location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
-        proxy_set_header Host $host;
-        proxy_cache_bypass $http_upgrade;
+        try_files $uri /index.html;
     }
 }
 
@@ -70,11 +67,14 @@ server {
 server {
     server_name erxes.domain.com;
     listen 80;
-    root /path/to/erxes.io/erxes/build;
-    index index.html;
 
     location / {
-        try_files $uri /index.html;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
     }
 }
 
