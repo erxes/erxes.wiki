@@ -39,7 +39,7 @@ Default login credentials:
 
 ```
 username: admin@erxes.io
-password: p4$$w0rd
+password: erxes
 ```
 
 ## Running erxes
