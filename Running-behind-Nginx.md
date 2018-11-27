@@ -1,7 +1,8 @@
-Erxes application is configured to run in 4 separate modules and using separate subdomain is recommended.
-Most basic Nginx configuration would be:
+**Option A:** If you've installed erxes app on your machine locally, Most basic Nginx configuration would be
 
-```Shell
+_Erxes application is configured to run in 4 separate modules and using separate subdomain is recommended._
+
+```
 # erxes , we'll serve React files directly from Nginx.
 server {
     server_name erxes.domain.com;
@@ -58,4 +59,82 @@ server {
         proxy_cache_bypass $http_upgrade;
     }
 }
+```
+
+**Option B:** If you're running erxes app using docker, Most basic Nginx configuration would be
+```
+# erxes , we'll serve React files directly from Nginx.
+server {
+    server_name erxes.domain.com;
+    listen 80;
+    root /path/to/erxes.io/erxes/build;
+    index index.html;
+
+    location / {
+        try_files $uri /index.html;
+    }
+}
+
+# erxes-widgets-api , assuming it's running on 3100 port.
+server {
+    server_name erxes-widgets-api.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3100;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# erxes-widgets , assuming it's running on 3200 port.
+server {
+    server_name erxes-widgets.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3200;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# erxes-api , assuming it's running on 3300 port.
+server {
+    server_name erxes-api.domain.com;
+    listen 80;
+
+    location / {
+        proxy_pass http://127.0.0.1:3300;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+```
+
+_Make sure your docker containers are listening only on localhost. By default it will expose on all interface which is not recommended. Example:_
+```Yaml
+version: "3"
+services:
+  erxes:
+    image: erxes/erxes:develop-latest
+    container_name: erxes
+    environment:
+      REACT_APP_CDN_HOST: http://localhost:3200
+      REACT_APP_API_URL: http://localhost:3300
+      REACT_APP_API_SUBSCRIPTION_URL: ws://localhost:3300/subscriptions
+      NGINX_HOST: localhost
+    ports:
+      - "127.0.0.1:3000:80"
+    networks:
+      - erxes-net
 ```
