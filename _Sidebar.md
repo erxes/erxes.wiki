@@ -1,6 +1,5 @@
 **General**
 * [[Home]]
-* [[Prerequisites]]
 * **[[Installation]]**
 * [[Features]]
 * [[Use erxes with Docker]]
