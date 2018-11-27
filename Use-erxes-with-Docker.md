@@ -26,40 +26,39 @@ services:
   erxes:
     image: erxes/erxes:develop-latest
     container_name: erxes
-    # If you want to change default env configs, uncomment lines and make changes.
-    #environment:
-    #  - REACT_APP_CDN_HOST=http://your_ip:3200
-    #  - REACT_API_URL=http://your_ip:3300
-    #  - REACT_API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    environment:
+      REACT_APP_CDN_HOST: http://localhost:3200
+      REACT_APP_API_URL: http://localhost:3300
+      REACT_APP_API_SUBSCRIPTION_URL: ws://localhost:3300/subscriptions
+      NGINX_HOST: localhost
     ports:
-      - "3000:3000"
+      - "3000:80"
     networks:
       - erxes-net
 
   erxes-widgets-api:
     image: erxes/erxes-widgets-api:develop-latest
     container_name: erxes-widgets-api
-    # If you want to change default env configs, uncomment lines and make changes.
     environment:
-    #  - MAIN_API_URL=http://your_ip:3300/graphql
-      - MONGO_URL=mongodb://mongo/erxes
+      NODE_ENV: production
+      MAIN_API_URL: http://localhost:3300/graphql
+      MONGO_URL: mongodb://mongo/erxes
     ports:
       - "3100:3100"
     depends_on:
       - mongo
-      - redis
     networks:
       - erxes-net
 
   erxes-api:
     image: erxes/erxes-api:develop-latest
     container_name: erxes-api
-    # If you want to change default env configs, uncomment lines and make changes.
     environment:
-      - REDIS_HOST=redis
-      - MONGO_URL=mongodb://mongo/erxes
-    #  - DOMAIN='http://your_ip:3300'
-    #  - MAIN_APP_DOMAIN=http://your_ip:3000
+      REDIS_HOST: redis
+      NODE_ENV: production
+      MONGO_URL: mongodb://mongo/erxes
+      MAIN_APP_DOMAIN: http://localhost:3000
+      DOMAIN: http://localhost:3300
     ports:
       - "3300:3300"
     depends_on:
@@ -71,12 +70,10 @@ services:
   erxes-widgets:
     image: erxes/erxes-widgets:develop-latest
     container_name: erxes-widgets
-    # If you want to change default env configs, uncomment lines and make changes.
-    #environment:
-    #  - ROOT_URL=http://your_ip:3200
-    #  - MAIN_API_URL=http://your_ip:3300
-    #  - API_GRAPHQL_URL=http://your_ip:3100
-    #  - API_SUBSCRIPTION_URL=ws://your_ip:3300/subscriptions
+    environment:
+      MAIN_API_URL: http://localhost:3300
+      API_SUBSCRIPTIONS_URL: ws://localhost:3300/subscriptions
+      API_GRAPHQL_URL: http://localhost:3100/graphql
     ports:
       - "3200:3200"
     networks:
@@ -89,7 +86,7 @@ services:
       - "6379:6379"
     networks:
       - erxes-net
-    # Redis will save its data into ./redisdata folder.
+    # Redis data will be saved into ./redisdata folder.
     volumes:
       - ./redisdata:/data
 
@@ -100,7 +97,7 @@ services:
       - "27017:27017"
     networks:
       - erxes-net
-    # MongoDB will save its data into ./mongodata folder.
+    # MongoDB data will be saved into ./mongodata folder.
     volumes:
       - ./mongodata:/data/db
 
