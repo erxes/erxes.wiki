@@ -1,6 +1,6 @@
 ## [erxes on docker hub](https://hub.docker.com/u/erxes/)
 
-Try out erxes app on your machine under 1 minute, without installing additional software on your machine.
+Try out erxes app on your machine under 5 minute, without installing additional software on your machine.
 
 1. Create a new directory somewhere on your machine
 2. Save this file as `docker-compose.yml`
