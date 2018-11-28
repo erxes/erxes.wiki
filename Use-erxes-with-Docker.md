@@ -3,13 +3,11 @@
 Try out erxes app on your machine under 5 minute, without installing additional software on your machine.
 
 1. Create a new directory somewhere on your machine
-2. Save this file as `docker-compose.yml`
+2. Save the following code as `docker-compose.yml` file.
 3. Run `docker-compose up -d` (To stop: `docker-compose down`)
-4. Now all we need to do is create admin account for erxes app.
+4. Run `docker exec -it erxes-api yarn initProject` command to create default admin account for you.
+5. Go to `localhost:3000` on your browser, and you're ready to login.
 
-`docker exec -it erxes-api bash` - run this command and you'll enter into erxes-api container.
-
-`yarn initProject` - script will create admin account for you.
 ```
 (username: admin@erxes.io , password: erxes)
 ```
