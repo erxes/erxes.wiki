@@ -13,3 +13,4 @@ Erxes Platform consists of the main 8 menus:
 * Engage
 * Knowledge Base
 * App Store
+![](file:///Users/arifox/Downloads/User%20manual%20cover.png)
