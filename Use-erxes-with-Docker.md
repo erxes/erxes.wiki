@@ -105,7 +105,12 @@ networks:
     driver: bridge
 ```
 
-Running docker-compose (erxes) at system startup.
+Run erxes application as a service.
+
+1. `docker-compose down` (stop current running apps)
+2. `sudo vi /etc/systemd/system/docker-compose-erxes.service` (Paste the following code)
+3. `sudo systemctl enable docker-compose-erxes` (Enables erxes app at startup)
+4. `sudo systemctl start docker-compose-erxes` (Starts erxes app)
 
 ```
 # /etc/systemd/system/docker-compose-erxes.service
