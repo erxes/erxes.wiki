@@ -167,8 +167,8 @@ user www-data;
 worker_processes auto;
 worker_rlimit_nofile 100000;
 
-error_log  /var/log/nginx/error.log warn;
-pid        /var/run/nginx.pid;
+error_log /var/log/nginx/error.log warn;
+pid /run/nginx.pid;
 
 events {
     worker_connections 1024;
