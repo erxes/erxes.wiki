@@ -2,7 +2,7 @@
 
 _Erxes application is configured to run in 4 separate modules and using separate subdomain is recommended._
 
-```
+```nginx
 # erxes , we'll serve React files directly from Nginx.
 server {
     server_name erxes.domain.com;
@@ -62,7 +62,7 @@ server {
 ```
 
 **Option B:** If you're running erxes app using docker, Most basic Nginx configuration would be
-```
+```nginx
 # erxes , assuming it's running on 3000 port.
 server {
     server_name erxes.domain.com;
