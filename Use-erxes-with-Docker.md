@@ -105,7 +105,7 @@ networks:
     driver: bridge
 ```
 
-Run erxes application as a service.
+# Run erxes application as a service.
 
 1. `docker-compose down` (stop current running apps)
 2. `sudo vi /etc/systemd/system/docker-compose-erxes.service` (Paste the following code)
