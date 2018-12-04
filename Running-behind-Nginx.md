@@ -163,7 +163,7 @@ log_format specialLog '$remote_addr forwarded for $http_x_real_ip - $remote_user
 Example `nginx.conf` example:
 
 ```nginx
-user  nginx;
+user www-data;
 worker_processes auto;
 worker_rlimit_nofile 100000;
 
