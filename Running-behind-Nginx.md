@@ -167,8 +167,9 @@ user www-data;
 worker_processes auto;
 worker_rlimit_nofile 100000;
 
-error_log /var/log/nginx/error.log warn;
+error_log  /var/log/nginx/error.log warn;
 pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
 
 events {
     worker_connections 1024;
@@ -179,6 +180,7 @@ events {
 http {
     include /etc/nginx/mime.types;
     include /etc/nginx/conf.d/*.conf;
+    include /etc/nginx/sites-enabled/*;
     default_type application/octet-stream;
 
     access_log off;
