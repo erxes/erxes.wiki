@@ -105,4 +105,26 @@ networks:
     driver: bridge
 ```
 
+Running docker-compose (erxes) at system startup.
+
+```
+# /etc/systemd/system/docker-compose-erxes.service
+
+[Unit]
+Description=Docker Compose Erxes Application Service
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/your/path/to/docker-compose.yml
+ExecStart=/usr/local/bin/docker-compose up -d
+ExecStop=/usr/local/bin/docker-compose down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target
+```
+
 If you have trouble running erxes docker images, feel free to open [issue](https://github.com/erxes/erxes/issues).
