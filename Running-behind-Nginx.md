@@ -145,6 +145,14 @@ server {
 }
 ```
 
+Nginx logging format example:
+
+```
+log_format specialLog '$remote_addr forwarded for $http_x_real_ip - $remote_user [$time_local]  '
+                          '"$request" $status $body_bytes_sent '
+                          '"$http_referer" "$http_user_agent"';
+```
+
 _Make sure your docker containers are listening only on localhost. By default it will expose on all interface which is not recommended. Example:_
 ```Yaml
 version: "3"
