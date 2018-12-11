@@ -75,6 +75,7 @@ services:
       MAIN_API_URL: http://localhost:3300
       API_SUBSCRIPTIONS_URL: ws://localhost:3300/subscriptions
       API_GRAPHQL_URL: http://localhost:3100/graphql
+      ROOT_URL: http://localhost:3200
     ports:
       - "3200:3200"
     networks:
