@@ -1,6 +1,7 @@
-**Option A:** If you've installed erxes app on your machine locally, Most basic Nginx configuration would be
+## Option 1 - Running erxes modules on 4 subdomain
 
-**_Running erxes modules on 4 subdomain_**
+
+**Option 1A:** If you've installed erxes app on your machine locally, Most basic Nginx configuration would be
 
 ```nginx
 # erxes , we'll serve React files directly from Nginx.
@@ -73,7 +74,7 @@ server {
 }
 ```
 
-**Option B:** If you're running erxes app using docker, Most basic Nginx configuration would be
+**Option 1B:** If you're running erxes app using docker, Most basic Nginx configuration would be
 ```nginx
 # erxes , assuming it's running on 3000 port.
 server {
