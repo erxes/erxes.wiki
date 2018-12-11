@@ -1,6 +1,6 @@
 **Option A:** If you've installed erxes app on your machine locally, Most basic Nginx configuration would be
 
-_Erxes application is configured to run in 4 separate modules and using separate subdomain is recommended._
+**_Running erxes modules on 4 subdomain_**
 
 ```nginx
 # erxes , we'll serve React files directly from Nginx.
