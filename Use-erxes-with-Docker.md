@@ -19,6 +19,8 @@ By default:
 * erxes-widgets will run on port 3200
 * erxes-api will run on port 3300
 
+
+**docker-compose.yml** file
 ```YAML
 version: "3"
 services:
