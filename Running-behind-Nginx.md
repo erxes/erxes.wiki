@@ -190,18 +190,6 @@ http {
     add_header X-Content-Type-Options nosniff;
     add_header X-XSS-Protection "1; mode=block";
 
-    open_file_cache max=200000 inactive=20s;
-    open_file_cache_errors on;
-    open_file_cache_min_uses 2;
-    open_file_cache_valid 30s;
-
-    limit_conn_zone $binary_remote_addr zone=conn_limit_per_ip:10m;
-    limit_req_zone $binary_remote_addr zone=req_limit_per_ip:10m rate=5r/s;
-    server {
-        limit_conn conn_limit_per_ip 10;
-        limit_req zone=req_limit_per_ip burst=10 nodelay;
-    }
-
     client_body_buffer_size  128k;
     client_header_buffer_size 256k;
     client_max_body_size 8m;
@@ -209,7 +197,6 @@ http {
 
     client_body_timeout 10;
     client_header_timeout 10;
-    keepalive_requests 100000;
     keepalive_timeout 15;
     reset_timedout_connection on;
     send_timeout 10;
@@ -394,18 +381,6 @@ http {
     add_header X-Content-Type-Options nosniff;
     add_header X-XSS-Protection "1; mode=block";
 
-    open_file_cache max=200000 inactive=20s;
-    open_file_cache_errors on;
-    open_file_cache_min_uses 2;
-    open_file_cache_valid 30s;
-
-    limit_conn_zone $binary_remote_addr zone=conn_limit_per_ip:10m;
-    limit_req_zone $binary_remote_addr zone=req_limit_per_ip:10m rate=5r/s;
-    server {
-        limit_conn conn_limit_per_ip 10;
-        limit_req zone=req_limit_per_ip burst=10 nodelay;
-    }
-
     client_body_buffer_size  128k;
     client_header_buffer_size 256k;
     client_max_body_size 8m;
@@ -413,7 +388,6 @@ http {
 
     client_body_timeout 10;
     client_header_timeout 10;
-    keepalive_requests 100000;
     keepalive_timeout 15;
     reset_timedout_connection on;
     send_timeout 10;
