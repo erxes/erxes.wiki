@@ -29,6 +29,7 @@ services:
     container_name: erxes
     environment:
       REACT_APP_CDN_HOST: http://localhost:3200
+      REACT_APP_CDN_HOST_API: http://localhost:3100
       REACT_APP_API_URL: http://localhost:3300
       REACT_APP_API_SUBSCRIPTION_URL: ws://localhost:3300/subscriptions
       NGINX_HOST: localhost
@@ -42,6 +43,7 @@ services:
     container_name: erxes-widgets-api
     environment:
       NODE_ENV: production
+      WIDGET_URL: http://localhost:3200
       MAIN_API_URL: http://localhost:3300/graphql
       MONGO_URL: mongodb://mongo/erxes
     ports:
