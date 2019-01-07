@@ -95,7 +95,7 @@ services:
       - ./redisdata:/data
 
   mongo:
-    image: mongo:3.4
+    image: mongo:3.6
     container_name: mongo
     ports:
       - "27017:27017"
