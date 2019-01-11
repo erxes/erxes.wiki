@@ -1,3 +1,42 @@
+# erxes - domain settings + SSL
+In all scenario, you have to edit your environment variables (.env file if you've cloned manually) to change domain settings. Let's say we're going to run erxes on `mydomain.com`.
+
+(Change localhost to mydomain.com)
+```YAML
+erxes:
+    image: erxes/erxes:docker-latest
+    container_name: erxes
+    environment:
+      REACT_APP_CDN_HOST: http://mydomain.com/widgets 
+      REACT_APP_CDN_HOST_API: http://mydomain.com/widgets-api
+      REACT_APP_API_URL: http://mydomain.com/api
+      REACT_APP_API_SUBSCRIPTION_URL: ws://mydomain.com/api/subscriptions
+      NGINX_HOST: mydomain.com
+    ports:
+      - "3000:80"
+    networks:
+      - erxes-net
+```
+etc, change all erxes component's environment variables like this.
+If you've setup SSL on your Nginx, then environment variables would be:
+```YAML
+erxes:
+    image: erxes/erxes:docker-latest
+    container_name: erxes
+    environment:
+      REACT_APP_CDN_HOST: https://mydomain.com/widgets 
+      REACT_APP_CDN_HOST_API: https://mydomain.com/widgets-api
+      REACT_APP_API_URL: https://mydomain.com/api
+      REACT_APP_API_SUBSCRIPTION_URL: wss://mydomain.com/api/subscriptions
+      NGINX_HOST: mydomain.com
+    ports:
+      - "3000:80"
+    networks:
+      - erxes-net
+```
+
+
+
 ## Option 1 - Running erxes modules on 4 subdomain
 
 
