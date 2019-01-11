@@ -1,17 +1,17 @@
 # erxes - domain settings + SSL
-In all scenario, you have to edit your environment variables (.env file if you've cloned manually) to change domain settings. Let's say we're going to run erxes on `mydomain.com`.
+In all scenario, you have to edit your environment variables (.env file if you've cloned manually) to change domain settings. Let's say we're going to run erxes on `erxes.mydomain.com`.
 
-(Change localhost to mydomain.com)
+(Change localhost to erxes.mydomain.com)
 ```YAML
 erxes:
     image: erxes/erxes:docker-latest
     container_name: erxes
     environment:
-      REACT_APP_CDN_HOST: http://mydomain.com/widgets 
-      REACT_APP_CDN_HOST_API: http://mydomain.com/widgets-api
-      REACT_APP_API_URL: http://mydomain.com/api
-      REACT_APP_API_SUBSCRIPTION_URL: ws://mydomain.com/api/subscriptions
-      NGINX_HOST: mydomain.com
+      REACT_APP_CDN_HOST: http://erxes.mydomain.com/widgets 
+      REACT_APP_CDN_HOST_API: http://erxes.mydomain.com/widgets-api
+      REACT_APP_API_URL: http://erxes.mydomain.com/api
+      REACT_APP_API_SUBSCRIPTION_URL: ws://erxes.mydomain.com/api/subscriptions
+      NGINX_HOST: erxes.mydomain.com
     ports:
       - "3000:80"
     networks:
@@ -24,11 +24,11 @@ erxes:
     image: erxes/erxes:docker-latest
     container_name: erxes
     environment:
-      REACT_APP_CDN_HOST: https://mydomain.com/widgets 
-      REACT_APP_CDN_HOST_API: https://mydomain.com/widgets-api
-      REACT_APP_API_URL: https://mydomain.com/api
-      REACT_APP_API_SUBSCRIPTION_URL: wss://mydomain.com/api/subscriptions
-      NGINX_HOST: mydomain.com
+      REACT_APP_CDN_HOST: https://erxes.mydomain.com/widgets 
+      REACT_APP_CDN_HOST_API: https://erxes.mydomain.com/widgets-api
+      REACT_APP_API_URL: https://erxes.mydomain.com/api
+      REACT_APP_API_SUBSCRIPTION_URL: wss://erxes.mydomain.com/api/subscriptions
+      NGINX_HOST: erxes.mydomain.com
     ports:
       - "3000:80"
     networks:
@@ -274,7 +274,7 @@ services:
       - erxes-net
 ```
 
-## Option 2 - Running erxes modules on 1 domain
+## Option 2 - Running erxes components on 1 domain
 
 **Option 2A:** If you've installed erxes app on your machine locally, Most basic Nginx configuration would be
 
