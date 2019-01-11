@@ -60,8 +60,8 @@ services:
       REDIS_HOST: redis
       NODE_ENV: production
       MONGO_URL: mongodb://mongo/erxes
-      USE_REPLICATION: false
-      HTTPS: false
+      USE_REPLICATION: "false"
+      HTTPS: "false"
       WIDGETS_DOMAIN: http://localhost:3200
       MAIN_APP_DOMAIN: http://localhost:3000
       DOMAIN: http://localhost:3300
