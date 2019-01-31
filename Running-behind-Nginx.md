@@ -204,16 +204,15 @@ log_format specialLog '$remote_addr forwarded for $http_x_real_ip - $remote_user
 Example `nginx.conf` example:
 
 ```nginx
-user www-data;
-worker_processes auto;
+user  nginx;
+worker_processes  auto;
 worker_rlimit_nofile 100000;
 
 error_log  /var/log/nginx/error.log warn;
-pid /run/nginx.pid;
-include /etc/nginx/modules-enabled/*.conf;
+pid        /var/run/nginx.pid;
 
 events {
-    worker_connections 1024;
+    worker_connections 10240;
     use epoll;
     multi_accept on;
 }
@@ -221,29 +220,36 @@ events {
 http {
     include /etc/nginx/mime.types;
     include /etc/nginx/conf.d/*.conf;
-    include /etc/nginx/sites-enabled/*;
     default_type application/octet-stream;
 
     access_log off;
 
+    # Headers
+    add_header Strict-Transport-Security "max-age=7776000; preload";
     add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
     add_header X-XSS-Protection "1; mode=block";
 
+    # Buffers
     client_body_buffer_size  128k;
     client_header_buffer_size 256k;
     client_max_body_size 8m;
     large_client_header_buffers 4 256k;
 
-    client_body_timeout 10;
-    client_header_timeout 10;
+    # Timeouts
+    client_body_timeout 12;
+    client_header_timeout 12;
     keepalive_timeout 15;
-    reset_timedout_connection on;
     send_timeout 10;
+
+    keepalive_requests 100000;
+    reset_timedout_connection on;
     sendfile on;
     server_tokens off;
     tcp_nodelay on;
     tcp_nopush on;
 
+    # Gzip
     gzip on;
     gzip_vary on;
     gzip_buffers 16 8k;
@@ -251,7 +257,7 @@ http {
     gzip_disable "msie6";
     gzip_http_version 1.1;
     gzip_min_length 256;
-    gzip_proxied expired no-cache no-store private auth;
+    gzip_proxied any;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript application/atom+xml application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy font/truetype application/x-javascript;
 }
 ```
@@ -395,16 +401,15 @@ log_format specialLog '$remote_addr forwarded for $http_x_real_ip - $remote_user
 Example `nginx.conf` example:
 
 ```nginx
-user www-data;
-worker_processes auto;
+user  nginx;
+worker_processes  auto;
 worker_rlimit_nofile 100000;
 
 error_log  /var/log/nginx/error.log warn;
-pid /run/nginx.pid;
-include /etc/nginx/modules-enabled/*.conf;
+pid        /var/run/nginx.pid;
 
 events {
-    worker_connections 1024;
+    worker_connections 10240;
     use epoll;
     multi_accept on;
 }
@@ -412,29 +417,36 @@ events {
 http {
     include /etc/nginx/mime.types;
     include /etc/nginx/conf.d/*.conf;
-    include /etc/nginx/sites-enabled/*;
     default_type application/octet-stream;
 
     access_log off;
 
+    # Headers
+    add_header Strict-Transport-Security "max-age=7776000; preload";
     add_header X-Content-Type-Options nosniff;
+    add_header X-Frame-Options SAMEORIGIN;
     add_header X-XSS-Protection "1; mode=block";
 
+    # Buffers
     client_body_buffer_size  128k;
     client_header_buffer_size 256k;
     client_max_body_size 8m;
     large_client_header_buffers 4 256k;
 
-    client_body_timeout 10;
-    client_header_timeout 10;
+    # Timeouts
+    client_body_timeout 12;
+    client_header_timeout 12;
     keepalive_timeout 15;
-    reset_timedout_connection on;
     send_timeout 10;
+
+    keepalive_requests 100000;
+    reset_timedout_connection on;
     sendfile on;
     server_tokens off;
     tcp_nodelay on;
     tcp_nopush on;
 
+    # Gzip
     gzip on;
     gzip_vary on;
     gzip_buffers 16 8k;
@@ -442,7 +454,7 @@ http {
     gzip_disable "msie6";
     gzip_http_version 1.1;
     gzip_min_length 256;
-    gzip_proxied expired no-cache no-store private auth;
+    gzip_proxied any;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript application/atom+xml application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy font/truetype application/x-javascript;
 }
 ```
