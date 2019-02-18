@@ -12,7 +12,7 @@ services:
       context: ./erxes
     ports:
       - "127.0.0.1:3000:3000"
-    environment: #You can set environment variables from here.
+    environment: # You can set environment variables from here.
       REACT_APP_CDN_HOST: http://localhost:3200
       REACT_APP_CDN_HOST_API: http://localhost:3100
       REACT_APP_API_URL: http://localhost:3300
