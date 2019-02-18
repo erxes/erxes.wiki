@@ -12,7 +12,7 @@
 * [[AWS SES integration]]
 ---
 **Contributing**
-* [[How to prepare your development environment using docker (WIP)]]
+* **[[How to prepare your development environment using docker (WIP)]]**
 * [[Coding standards]]
 * [[Contributing]]
 ---
