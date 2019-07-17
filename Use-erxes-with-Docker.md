@@ -1,1 +1,1 @@
-moved to https://docs.erxes.io
+Please see https://docs.erxes.io
